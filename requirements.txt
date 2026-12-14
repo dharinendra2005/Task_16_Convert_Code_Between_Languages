@@ -1,0 +1,2 @@
+# No external third-party Python packages are required.
+# Both Python (3.10+) and Node.js (18+) implementations use standard library modules only.

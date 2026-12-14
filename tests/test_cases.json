@@ -1,0 +1,354 @@
+[
+  {
+    "id": "TC01",
+    "category": "Normal valid student marks",
+    "description": "Standard 5-subject valid integer marks resulting in Grade A and PASS",
+    "input": {
+      "student_name": "Alice Johnson",
+      "subjects": {
+        "Mathematics": 85,
+        "Physics": 90,
+        "Chemistry": 78,
+        "English": 88,
+        "Computer Science": 92
+      }
+    },
+    "expected": {
+      "should_succeed": true,
+      "student_name": "Alice Johnson",
+      "subject_count": 5,
+      "total_marks": 433.0,
+      "max_total_marks": 500.0,
+      "average_marks": 86.6,
+      "percentage": 86.6,
+      "highest_subject": { "subject": "Computer Science", "mark": 92.0 },
+      "lowest_subject": { "subject": "Chemistry", "mark": 78.0 },
+      "failed_subjects": [],
+      "status": "PASS",
+      "grade": "A",
+      "remark": "Excellent"
+    }
+  },
+  {
+    "id": "TC02",
+    "category": "All subjects with full marks",
+    "description": "Maximum 100 marks in every subject resulting in Grade A+ and PASS",
+    "input": {
+      "student_name": "Rohan Verma",
+      "subjects": {
+        "Mathematics": 100,
+        "Physics": 100,
+        "Chemistry": 100,
+        "English": 100,
+        "Computer Science": 100
+      }
+    },
+    "expected": {
+      "should_succeed": true,
+      "student_name": "Rohan Verma",
+      "subject_count": 5,
+      "total_marks": 500.0,
+      "max_total_marks": 500.0,
+      "average_marks": 100.0,
+      "percentage": 100.0,
+      "highest_subject": { "subject": "Mathematics", "mark": 100.0 },
+      "lowest_subject": { "subject": "Mathematics", "mark": 100.0 },
+      "failed_subjects": [],
+      "status": "PASS",
+      "grade": "A+",
+      "remark": "Outstanding"
+    }
+  },
+  {
+    "id": "TC03",
+    "category": "Minimum passing marks",
+    "description": "Exact minimum passing mark (40) in every subject resulting in Grade E and PASS",
+    "input": {
+      "student_name": "Maya Patel",
+      "subjects": {
+        "Mathematics": 40,
+        "Physics": 40,
+        "Chemistry": 40,
+        "English": 40,
+        "Computer Science": 40
+      }
+    },
+    "expected": {
+      "should_succeed": true,
+      "student_name": "Maya Patel",
+      "subject_count": 5,
+      "total_marks": 200.0,
+      "max_total_marks": 500.0,
+      "average_marks": 40.0,
+      "percentage": 40.0,
+      "highest_subject": { "subject": "Mathematics", "mark": 40.0 },
+      "lowest_subject": { "subject": "Mathematics", "mark": 40.0 },
+      "failed_subjects": [],
+      "status": "PASS",
+      "grade": "E",
+      "remark": "Pass"
+    }
+  },
+  {
+    "id": "TC04",
+    "category": "Marks below the passing threshold (all subjects)",
+    "description": "All subjects below 40 resulting in Grade F and FAIL",
+    "input": {
+      "student_name": "Liam Chen",
+      "subjects": {
+        "Mathematics": 35,
+        "Physics": 38,
+        "Chemistry": 39,
+        "English": 32,
+        "Computer Science": 36
+      }
+    },
+    "expected": {
+      "should_succeed": true,
+      "student_name": "Liam Chen",
+      "subject_count": 5,
+      "total_marks": 180.0,
+      "max_total_marks": 500.0,
+      "average_marks": 36.0,
+      "percentage": 36.0,
+      "highest_subject": { "subject": "Chemistry", "mark": 39.0 },
+      "lowest_subject": { "subject": "English", "mark": 32.0 },
+      "failed_subjects": ["Mathematics", "Physics", "Chemistry", "English", "Computer Science"],
+      "status": "FAIL",
+      "grade": "F",
+      "remark": "Fail"
+    }
+  },
+  {
+    "id": "TC05",
+    "category": "Marks below the passing threshold (single failed subject)",
+    "description": "Overall average above 40% but one subject below 40 still results in FAIL and Grade F",
+    "input": {
+      "student_name": "Sophia Lee",
+      "subjects": {
+        "Mathematics": 85,
+        "Physics": 90,
+        "Chemistry": 35,
+        "English": 80,
+        "Computer Science": 75
+      }
+    },
+    "expected": {
+      "should_succeed": true,
+      "student_name": "Sophia Lee",
+      "subject_count": 5,
+      "total_marks": 365.0,
+      "max_total_marks": 500.0,
+      "average_marks": 73.0,
+      "percentage": 73.0,
+      "highest_subject": { "subject": "Physics", "mark": 90.0 },
+      "lowest_subject": { "subject": "Chemistry", "mark": 35.0 },
+      "failed_subjects": ["Chemistry"],
+      "status": "FAIL",
+      "grade": "F",
+      "remark": "Fail"
+    }
+  },
+  {
+    "id": "TC06",
+    "category": "Zero marks",
+    "description": "Zero marks in all subjects resulting in 0% Grade F and FAIL",
+    "input": {
+      "student_name": "Noah Kim",
+      "subjects": {
+        "Mathematics": 0,
+        "Physics": 0,
+        "Chemistry": 0,
+        "English": 0
+      }
+    },
+    "expected": {
+      "should_succeed": true,
+      "student_name": "Noah Kim",
+      "subject_count": 4,
+      "total_marks": 0.0,
+      "max_total_marks": 400.0,
+      "average_marks": 0.0,
+      "percentage": 0.0,
+      "highest_subject": { "subject": "Mathematics", "mark": 0.0 },
+      "lowest_subject": { "subject": "Mathematics", "mark": 0.0 },
+      "failed_subjects": ["Mathematics", "Physics", "Chemistry", "English"],
+      "status": "FAIL",
+      "grade": "F",
+      "remark": "Fail"
+    }
+  },
+  {
+    "id": "TC07",
+    "category": "Invalid negative marks",
+    "description": "Negative mark (-5) must raise a ValidationError",
+    "input": {
+      "student_name": "Ethan Brooks",
+      "subjects": {
+        "Mathematics": -5,
+        "Physics": 80
+      }
+    },
+    "expected": {
+      "should_succeed": false,
+      "error_code": "MARK_BELOW_MIN",
+      "error_message": "Invalid mark for 'Mathematics': -5 is below minimum (0)."
+    }
+  },
+  {
+    "id": "TC08",
+    "category": "Marks greater than the maximum",
+    "description": "Mark exceeding 100 (105) must raise a ValidationError",
+    "input": {
+      "student_name": "Olivia Davis",
+      "subjects": {
+        "Mathematics": 85,
+        "Science": 105
+      }
+    },
+    "expected": {
+      "should_succeed": false,
+      "error_code": "MARK_ABOVE_MAX",
+      "error_message": "Invalid mark for 'Science': 105 exceeds maximum (100)."
+    }
+  },
+  {
+    "id": "TC09",
+    "category": "Missing or invalid input (empty student name)",
+    "description": "Empty or whitespace-only student name must raise a ValidationError",
+    "input": {
+      "student_name": "   ",
+      "subjects": {
+        "Mathematics": 75
+      }
+    },
+    "expected": {
+      "should_succeed": false,
+      "error_code": "INVALID_STUDENT_NAME",
+      "error_message": "Student name must be a non-empty string."
+    }
+  },
+  {
+    "id": "TC10",
+    "category": "Missing or invalid input (empty subjects)",
+    "description": "Empty subjects object/dict must raise a ValidationError",
+    "input": {
+      "student_name": "Emma Wilson",
+      "subjects": {}
+    },
+    "expected": {
+      "should_succeed": false,
+      "error_code": "INVALID_SUBJECTS",
+      "error_message": "Subjects must be a non-empty mapping of subject names to marks."
+    }
+  },
+  {
+    "id": "TC11",
+    "category": "Missing or invalid input (non-numeric string mark)",
+    "description": "Non-numeric string mark ('abc') must raise a ValidationError",
+    "input": {
+      "student_name": "Lucas Wright",
+      "subjects": {
+        "Mathematics": "abc",
+        "English": 82
+      }
+    },
+    "expected": {
+      "should_succeed": false,
+      "error_code": "INVALID_MARK_TYPE",
+      "error_message": "Invalid mark for 'Mathematics': must be a finite number."
+    }
+  },
+  {
+    "id": "TC12",
+    "category": "Missing or invalid input (boolean mark)",
+    "description": "Boolean value (true/True) must be rejected instead of coercing to 1",
+    "input": {
+      "student_name": "Ava Martinez",
+      "subjects": {
+        "Mathematics": true,
+        "English": 82
+      }
+    },
+    "expected": {
+      "should_succeed": false,
+      "error_code": "INVALID_MARK_TYPE",
+      "error_message": "Invalid mark for 'Mathematics': must be a finite number."
+    }
+  },
+  {
+    "id": "TC13",
+    "category": "Missing or invalid input (null/missing mark)",
+    "description": "Null/None mark must raise a ValidationError",
+    "input": {
+      "student_name": "Mason Taylor",
+      "subjects": {
+        "Mathematics": null,
+        "English": 82
+      }
+    },
+    "expected": {
+      "should_succeed": false,
+      "error_code": "INVALID_MARK_TYPE",
+      "error_message": "Invalid mark for 'Mathematics': must be a finite number."
+    }
+  },
+  {
+    "id": "TC14",
+    "category": "Decimal marks",
+    "description": "Valid decimal marks across 5 subjects",
+    "input": {
+      "student_name": "Priya Nair",
+      "subjects": {
+        "Mathematics": 82.5,
+        "Physics": 91.25,
+        "Chemistry": 76.75,
+        "English": 88.5,
+        "Computer Science": 94.0
+      }
+    },
+    "expected": {
+      "should_succeed": true,
+      "student_name": "Priya Nair",
+      "subject_count": 5,
+      "total_marks": 433.0,
+      "max_total_marks": 500.0,
+      "average_marks": 86.6,
+      "percentage": 86.6,
+      "highest_subject": { "subject": "Computer Science", "mark": 94.0 },
+      "lowest_subject": { "subject": "Chemistry", "mark": 76.75 },
+      "failed_subjects": [],
+      "status": "PASS",
+      "grade": "A",
+      "remark": "Excellent"
+    }
+  },
+  {
+    "id": "TC15",
+    "category": "Decimal marks (half-up rounding edge case)",
+    "description": "Tests .xx5 boundary rounding (85.125 -> 85.13, 90.005 -> 90.01) consistently in both languages",
+    "input": {
+      "student_name": "Daniel Park",
+      "subjects": {
+        "Mathematics": 85.125,
+        "Physics": 90.005,
+        "English": 75.5
+      }
+    },
+    "expected": {
+      "should_succeed": true,
+      "student_name": "Daniel Park",
+      "subject_count": 3,
+      "total_marks": 250.64,
+      "max_total_marks": 300.0,
+      "average_marks": 83.55,
+      "percentage": 83.55,
+      "highest_subject": { "subject": "Physics", "mark": 90.01 },
+      "lowest_subject": { "subject": "English", "mark": 75.5 },
+      "failed_subjects": [],
+      "status": "PASS",
+      "grade": "A",
+      "remark": "Excellent"
+    }
+  }
+]
